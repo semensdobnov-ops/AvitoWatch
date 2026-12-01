@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -18,8 +19,9 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Build debug APK
+        working-directory: AvitoWatch
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: AvitoWatch-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: AvitoWatch/app/build/outputs/apk/debug/app-debug.apk
