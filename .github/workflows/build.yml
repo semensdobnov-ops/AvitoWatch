@@ -19,6 +19,7 @@ jobs:
           gradle-version: 8.7
       - name: Build debug APK
         run: |
+          if [ -f AvitoWatch.zip ]; then unzip -q -o AvitoWatch.zip; fi
           F=$(find . -name settings.gradle.kts | head -n 1)
           if [ -z "$F" ]; then
             echo "settings.gradle.kts не найден. Файлы в репозитории:"
